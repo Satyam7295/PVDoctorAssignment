@@ -68,3 +68,80 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## 📊 GHI Dataset Structure
+
+This project contains **Global Horizontal Irradiance (GHI)** data organized in a structured, scalable format for easy access and visualization.
+
+---
+
+### 📁 Folder Structure
+
+```
+public/
+ └── GHI/
+      ├── 2019-07/
+      │     ├── 2019-07-01.csv
+      │     ├── 2019-07-06.csv
+      │     ├── 2019-07-11.csv
+      │     ├── ...
+      │
+      ├── 2019-08/
+      ├── 2019-09/
+      └── ...
+```
+
+* Data is grouped **month-wise (`YYYY-MM`)**
+* Each month contains **multiple CSV files**
+* Each CSV file contains **daily GHI data**
+
+---
+
+### 📄 CSV Format
+
+Each CSV file follows this format:
+
+```
+Date,GHI
+YYYY-MM-DD,<numeric_value>
+```
+
+#### Example:
+
+```
+Date,GHI
+2019-07-06,5.179733333
+2019-07-07,4.120733333
+2019-07-08,5.707991667
+2019-07-09,6.469825
+2019-07-10,5.811891667
+```
+
+---
+
+### 📌 Data Details
+
+* **Date** → Daily timestamp (`YYYY-MM-DD`)
+* **GHI** → Global Horizontal Irradiance (numeric value)
+* Each file contains **multiple days of data**
+* Entire dataset spans across **multiple months**
+
+---
+
+### 🚀 Usage
+
+This dataset can be used for:
+
+* 📈 Data visualization (Chart.js / graphs)
+* 📅 Month-wise filtering (dropdown selection)
+* 📊 Aggregation & analysis
+* ⚡ Time-series applications
+
+---
+
+### 💡 Notes
+
+* Files are stored inside the `public/` folder for direct frontend access
+* Ideal for React / Next.js projects using fetch or API routes
+
+---
