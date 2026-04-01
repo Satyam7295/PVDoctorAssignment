@@ -1,38 +1,131 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.dashboard-page {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 24px;
+}
+
+.dashboard-card {
+  width: 60vw;
+  min-width: 320px;
+  max-width: 720px;
+  height: 50vh;
+  min-height: 360px;
+  background: #121826;
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.theme-dark {
+  background: #0b0f19;
+  color: #ffffff;
+}
+
+.theme-dark .dashboard-card {
+  background: #121826;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.theme-light {
+  background: #f2f5fa;
+  color: #0f172a;
+}
+
+.theme-light .dashboard-card {
+  background: #ffffff;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-card h2 {
+  margin: 0;
+}
+
+.theme-toggle {
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid;
+  font-weight: 600;
+}
+
+.theme-dark .theme-toggle {
+  background: #1d2638;
+  color: #ffffff;
+  border-color: #2a3852;
+}
+
+.theme-light .theme-toggle {
+  background: #eef3fb;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.month-selector {
+  align-self: flex-start;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.theme-dark .month-selector {
+  background: #0f1522;
+  color: #ffffff;
+  border: 1px solid #263042;
+}
+
+.theme-light .month-selector {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.chart-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.loading {
+  min-height: 100vh;
+  background: #0b0f19;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .dashboard-card {
+    width: 90vw;
+    height: 60vh;
+    min-height: 320px;
+  }
+}
+.range-toggle {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.range-toggle button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.range-toggle button.active {
+  background: #ff4d4f;
   color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
