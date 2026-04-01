@@ -27,7 +27,7 @@ ChartJS.register(
   annotationPlugin
 );
 
-const months = ["2019-07", "2019-08", "2019-09"];
+const months = ["2019-07", "2019-08"];
 
 function App() {
   const [chartData, setChartData] = useState(null);
@@ -105,31 +105,28 @@ function App() {
 
   return (
     <div className={`dashboard-page ${isLightTheme ? "theme-light" : "theme-dark"}`}>
+      <button className="theme-toggle page-theme-toggle" onClick={() => setTheme(isLightTheme ? "dark" : "light")}>
+        {isLightTheme ? "Dark" : "Light"} Mode
+      </button>
       <div className="dashboard-card">
         <div className="dashboard-header">
-          <h2>📊 GHI Dashboard</h2>
-          <div className="stats-summary">
-             <span>Max: <b>{stats.max.toFixed(2)}</b></span>
-             <span>Min: <b>{stats.min.toFixed(2)}</b></span>
-             <span>Avg: <b>{stats.avg.toFixed(2)}</b></span>
-          </div>
-          <button className="theme-toggle" onClick={() => setTheme(isLightTheme ? "dark" : "light")}>
-            {isLightTheme ? "Dark" : "Light"} Mode
-          </button>
-        </div>
-
-        <div className="controls">
-          <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="month-selector">
-            {months.map(month => <option key={month} value={month}>{month}</option>)}
-          </select>
-
-          <div className="range-toggle">
+          <h2 className="dashboard-title">
+            <img src="/ghiicon.png" alt="" className="dashboard-icon" aria-hidden="true" />
+            GHI Dashboard
+          </h2>
+          <div className="range-toggle top-right-range">
             {[1, 7, 30].map(r => (
               <button key={r} className={range === r ? "active" : ""} onClick={() => setRange(r)}>
                 {r} Day
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="controls">
+          <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="month-selector">
+            {months.map(month => <option key={month} value={month}>{month}</option>)}
+          </select>
         </div>
 
         <div className="chart-wrap">
@@ -216,6 +213,12 @@ function App() {
               }
             }}
           />
+        </div>
+
+        <div className="stats-summary below-graph">
+          <span className="stat-max">Max: <b>{stats.max.toFixed(2)}</b></span>
+          <span className="stat-min">Min: <b>{stats.min.toFixed(2)}</b></span>
+          <span className="stat-avg">Avg: <b>{stats.avg.toFixed(2)}</b></span>
         </div>
       </div>
     </div>

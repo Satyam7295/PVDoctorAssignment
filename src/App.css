@@ -1,17 +1,22 @@
 .dashboard-page {
+  position: relative;
+  height: 100vh;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overflow: hidden;
 }
 
 .dashboard-card {
-  width: 60vw;
+  width: min(60vw, calc((100vh - 64px) * 1.6));
   min-width: 320px;
   max-width: 720px;
-  height: 50vh;
-  min-height: 360px;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 200px;
+  max-height: calc(100vh - 64px);
   background: #121826;
   border-radius: 12px;
   padding: 20px;
@@ -52,12 +57,31 @@
   margin: 0;
 }
 
+.dashboard-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
 .theme-toggle {
   padding: 8px 12px;
   border-radius: 8px;
   cursor: pointer;
   border: 1px solid;
   font-weight: 600;
+}
+
+.page-theme-toggle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
 }
 
 .theme-dark .theme-toggle {
@@ -78,6 +102,12 @@
   border-radius: 6px;
 }
 
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
 .theme-dark .month-selector {
   background: #0f1522;
   color: #ffffff;
@@ -96,6 +126,34 @@
   min-height: 0;
 }
 
+.stats-summary {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.below-graph {
+  padding-top: 6px;
+}
+
+.stat-max {
+  color: #ef4444;
+}
+
+.stat-min {
+  color: #10b981;
+}
+
+.stat-avg {
+  color: #3b82f6;
+}
+
+.theme-light .stats-summary {
+  color: #0f172a;
+}
+
 .loading {
   min-height: 100vh;
   background: #0b0f19;
@@ -107,15 +165,38 @@
 
 @media (max-width: 900px) {
   .dashboard-card {
-    width: 90vw;
-    height: 60vh;
-    min-height: 320px;
+    width: min(90vw, calc((100vh - 80px) * 1.6));
+    max-height: calc(100vh - 80px);
+    min-width: 280px;
+  }
+
+  .page-theme-toggle {
+    top: 16px;
+    right: 16px;
+  }
+
+  .stats-summary {
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .top-right-range {
+    margin-left: 0;
   }
 }
 .range-toggle {
   display: flex;
   gap: 10px;
-  margin: 15px 0;
+  margin: 0;
+}
+
+.top-right-range {
+  margin-left: auto;
 }
 
 .range-toggle button {
@@ -123,6 +204,16 @@
   border: none;
   border-radius: 6px;
   cursor: pointer;
+}
+
+.theme-dark .range-toggle button {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+.theme-light .range-toggle button {
+  background: #e2e8f0;
+  color: #0f172a;
 }
 
 .range-toggle button.active {
